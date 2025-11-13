@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RpgBlazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2ec065e4f6ec516e7278c352a75f1e193d29317d")]
 [assembly: System.Reflection.AssemblyProductAttribute("RpgBlazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RpgBlazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
