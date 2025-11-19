@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http.Headers;
+using System.Text.Json;
+using System.Text.Json.Schema;
 using System.Threading.Tasks;
 
 namespace RpgBlazor.Models
@@ -36,7 +39,22 @@ namespace RpgBlazor.Models
         public async Task<PersonagemViewModel> InsertAsync(string token, PersonagemViewModel personagens)
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            var content = new
+
+            var content = new StringContent(JsonSerializer.Serialize(personagens));
+            content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+            var response = await _http.PostAsync("personagens", content);
+            var responseContent = await response.Content.ReadAsStringAsync();
+
+            if (response.IsSuccessStatusCode)
+            {
+                personagem.Id = Convert.ToInt32(responseContent);
+                return personagem;
+            }
+            else
+            {
+                throw new Exception(responseContent);
+            }
         }
     }
 }
